@@ -1,0 +1,69 @@
+<Window x:Class="AuraIsland.App.Views.OnboardingWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Welcome to Aura Island"
+        Icon="pack://application:,,,/Assets/AuraIsland.ico"
+        Width="500"
+        Height="380"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="{StaticResource AppBgBrush}"
+        Foreground="{StaticResource TextPrimaryBrush}"
+        FontFamily="{StaticResource AppFontText}">
+    <Grid Margin="26,22,26,24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0">
+            <TextBlock x:Name="StepBadge" Text="STEP 1 OF 3" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}" />
+            <TextBlock x:Name="StepTitle"
+                       Text="Launch Preferences"
+                       FontFamily="{StaticResource AppFontDisplay}"
+                       FontSize="22"
+                       FontWeight="SemiBold"
+                       Margin="0,4,0,6" />
+            <TextBlock x:Name="StepSubtitle"
+                       Text="Choose whether Aura Island should open automatically when you sign in."
+                       TextWrapping="Wrap"
+                       FontSize="12.5"
+                       Foreground="{StaticResource TextSecondaryBrush}" />
+        </StackPanel>
+
+        <Border Grid.Row="1" Style="{StaticResource SettingsCard}" Margin="0,18">
+            <Grid>
+                <StackPanel x:Name="Step1Panel" Visibility="Visible" VerticalAlignment="Center">
+                    <CheckBox x:Name="AutostartCheck" Content="Launch automatically at Windows sign-in" Margin="0,0,0,12" />
+                    <TextBlock Text="You can change startup, display, and privacy settings anytime from Preferences."
+                               TextWrapping="Wrap"
+                               FontSize="12"
+                               Foreground="{StaticResource TextSecondaryBrush}" />
+                </StackPanel>
+
+                <StackPanel x:Name="Step2Panel" Visibility="Collapsed" VerticalAlignment="Center">
+                    <CheckBox x:Name="MediaLyricsCheck" Content="Show media playback &amp; synced lyrics" IsChecked="True" Margin="0,0,0,12" />
+                    <CheckBox x:Name="PrivacyDotsCheck" Content="Show microphone &amp; camera privacy dots" IsChecked="True" Margin="0,0,0,12" />
+                    <CheckBox x:Name="OsdCheck" Content="Show volume, brightness &amp; battery alerts" IsChecked="True" />
+                </StackPanel>
+
+                <StackPanel x:Name="Step3Panel" Visibility="Collapsed" VerticalAlignment="Center">
+                    <CheckBox x:Name="ConnectClaudeCheck" Content="Connect local Claude Code status hooks" Margin="0,0,0,14" />
+                    <TextBlock Text="Shortcuts: Ctrl+Alt+Space opens Spotlight, Ctrl+Alt+S captures a region, Ctrl+Alt+O copies screen text, and Ctrl+Alt+C picks any color."
+                               TextWrapping="Wrap"
+                               FontSize="12"
+                               Foreground="{StaticResource TextSecondaryBrush}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="2">
+            <Button Content="Skip Setup" Style="{StaticResource GhostButton}" Click="OnSkipClick" HorizontalAlignment="Left" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="BackBtn" Content="Back" Click="OnBackClick" Visibility="Collapsed" Margin="0,0,8,0" />
+                <Button x:Name="NextBtn" Content="Continue" Style="{StaticResource PrimaryButton}" Click="OnNextClick" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

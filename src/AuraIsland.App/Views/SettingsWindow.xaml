@@ -1,0 +1,365 @@
+<Window x:Class="AuraIsland.App.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Aura Island Preferences"
+        Icon="pack://application:,,,/Assets/AuraIsland.ico"
+        Width="660"
+        Height="660"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanMinimize"
+        Background="{StaticResource AppBgBrush}"
+        Foreground="{StaticResource TextPrimaryBrush}"
+        FontFamily="{StaticResource AppFontText}">
+    <Grid Margin="22,18,22,22">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,16">
+            <StackPanel>
+                <TextBlock Text="Preferences"
+                           FontFamily="{StaticResource AppFontDisplay}"
+                           FontSize="22"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource TextPrimaryBrush}" />
+                <TextBlock Text="Configure how Aura Island looks, behaves, and integrates with your workspace."
+                           FontSize="12.5"
+                           Foreground="{StaticResource TextSecondaryBrush}"
+                           Margin="0,3,0,0" />
+            </StackPanel>
+        </Grid>
+
+        <TabControl Grid.Row="1" Background="Transparent" BorderThickness="0">
+            <!-- TAB 1: APPEARANCE -->
+            <TabItem Header="Appearance">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,14,0,0" Padding="0,0,6,0">
+                    <StackPanel>
+                        <Border Style="{StaticResource SettingsCard}">
+                            <StackPanel>
+                                <TextBlock Text="PREVIEW" Style="{StaticResource SectionEyebrow}" />
+                                <Border x:Name="PreviewStageBorder"
+                                        Background="#FF090A0D"
+                                        BorderBrush="{StaticResource HairlineBorderBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="10"
+                                        Height="78"
+                                        ClipToBounds="True">
+                                    <Grid>
+                                        <Border x:Name="PreviewPillGlow"
+                                                Width="248"
+                                                Height="38"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Top"
+                                                Margin="0,12,0,0"
+                                                CornerRadius="19"
+                                                Opacity="0.28"
+                                                Background="#FF38BDF8">
+                                            <Border.Effect>
+                                                <BlurEffect Radius="18" />
+                                            </Border.Effect>
+                                        </Border>
+                                        <Border x:Name="PreviewPillBorder"
+                                                Width="246"
+                                                Height="34"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Top"
+                                                Margin="0,10,0,0"
+                                                CornerRadius="17"
+                                                BorderThickness="1"
+                                                RenderTransformOrigin="0.5,0">
+                                            <Border.RenderTransform>
+                                                <ScaleTransform x:Name="PreviewPillScale" ScaleX="1" ScaleY="1" />
+                                            </Border.RenderTransform>
+                                            <Grid Margin="14,0">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <Ellipse x:Name="PreviewPillDot" Width="7" Height="7" Fill="#FF38BDF8" VerticalAlignment="Center" Margin="0,0,9,0" />
+                                                <TextBlock x:Name="PreviewPillText" Grid.Column="1" Text="Aura Island · Liquid Glass" FontSize="11.5" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{StaticResource TextPrimaryBrush}" />
+                                                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <Border x:Name="PreviewBar1" Width="2.5" Height="7" CornerRadius="1.2" Background="#FF38BDF8" Margin="1.5,0" />
+                                                    <Border x:Name="PreviewBar2" Width="2.5" Height="12" CornerRadius="1.2" Background="#FF38BDF8" Margin="1.5,0" />
+                                                    <Border x:Name="PreviewBar3" Width="2.5" Height="5" CornerRadius="1.2" Background="#FF38BDF8" Margin="1.5,0" />
+                                                </StackPanel>
+                                            </Grid>
+                                        </Border>
+                                    </Grid>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource SettingsCard}">
+                            <StackPanel>
+                                <TextBlock Text="SURFACE &amp; THEME" Style="{StaticResource SectionEyebrow}" />
+
+                                <TextBlock Text="Preset" FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,5" />
+                                <ComboBox x:Name="ThemePresetCombo" SelectionChanged="OnPresetChanged" Margin="0,0,0,14" />
+
+                                <Grid Margin="0,0,0,14">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="12" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="Surface HEX" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,5" />
+                                        <TextBox x:Name="ThemeBgHexBox" LostFocus="OnThemeStudioBlur" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="Accent HEX" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,5" />
+                                        <TextBox x:Name="ThemeAccentHexBox" LostFocus="OnThemeStudioBlur" />
+                                    </StackPanel>
+                                </Grid>
+
+                                <Grid Margin="0,0,0,4">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="Surface Opacity" FontSize="12.5" />
+                                    <TextBlock x:Name="OpacityLabel" Grid.Column="1" Text="93%" FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}" FontWeight="SemiBold" />
+                                </Grid>
+                                <Slider x:Name="GlassOpacitySlider" Minimum="0.45" Maximum="1.00" TickFrequency="0.02" IsSnapToTickEnabled="True" ValueChanged="OnThemeSliderChanged" Margin="0,0,0,12" />
+
+                                <Grid Margin="0,0,0,4">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="Corner Roundness" FontSize="12.5" />
+                                    <TextBlock x:Name="RadiusScaleLabel" Grid.Column="1" Text="100%" FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}" FontWeight="SemiBold" />
+                                </Grid>
+                                <Slider x:Name="CornerRadiusSlider" Minimum="0.60" Maximum="1.35" TickFrequency="0.05" IsSnapToTickEnabled="True" ValueChanged="OnThemeSliderChanged" Margin="0,0,0,12" />
+
+                                <CheckBox x:Name="DynamicAlbumAccentCheck" Content="Match accent glow to active album artwork" Checked="OnSettingChanged" Unchecked="OnSettingChanged" Margin="0,2,0,14" />
+
+                                <TextBlock Text="Share or Import Theme Code" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,6" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Button Content="Copy Code" Click="OnCopyThemeCodeClick" Margin="0,0,8,0" />
+                                    <TextBox x:Name="ImportThemeCodeBox" Grid.Column="1" ToolTip="Paste an aura-theme: code here" />
+                                    <Button Grid.Column="2" Content="Import" Style="{StaticResource PrimaryButton}" Click="OnImportThemeCodeClick" Margin="8,0,0,0" />
+                                </Grid>
+                                <TextBlock x:Name="ThemeCodeStatusText" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,7,0,0" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource SettingsCard}" Margin="0">
+                            <StackPanel>
+                                <TextBlock Text="PLACEMENT &amp; DISPLAY" Style="{StaticResource SectionEyebrow}" />
+
+                                <Grid Margin="0,0,0,4">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="Scale" FontSize="12.5" />
+                                    <TextBlock x:Name="ScaleLabel" Grid.Column="1" Text="100%" FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}" FontWeight="SemiBold" />
+                                </Grid>
+                                <Slider x:Name="PillScaleSlider" Minimum="0.80" Maximum="1.50" TickFrequency="0.05" IsSnapToTickEnabled="True" ValueChanged="OnScaleSliderChanged" Margin="0,0,0,12" />
+
+                                <Grid Margin="0,0,0,4">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="Top Screen Offset" FontSize="12.5" />
+                                    <TextBlock x:Name="TopMarginLabel" Grid.Column="1" Text="8 DIP" FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}" FontWeight="SemiBold" />
+                                </Grid>
+                                <Slider x:Name="TopMarginSlider" Minimum="0" Maximum="32" TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="OnTopMarginSliderChanged" Margin="0,0,0,14" />
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="12" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="Monitor" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,5" />
+                                        <ComboBox x:Name="MonitorCombo" SelectionChanged="OnSettingChanged" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="Fullscreen Behavior" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,5" />
+                                        <ComboBox x:Name="FullscreenCombo" SelectionChanged="OnSettingChanged" />
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- TAB 2: FEATURES & SHORTCUTS -->
+            <TabItem Header="Behavior &amp; Shortcuts">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,14,0,0" Padding="0,0,6,0">
+                    <StackPanel>
+                        <Border Style="{StaticResource SettingsCard}">
+                            <StackPanel>
+                                <TextBlock Text="INTERACTION &amp; MEDIA" Style="{StaticResource SectionEyebrow}" />
+                                <CheckBox x:Name="FerrofluidCheck" Content="Magnetic cursor hover stretch" Checked="OnSettingChanged" Unchecked="OnSettingChanged" Margin="0,0,0,11" />
+                                <CheckBox x:Name="VisualizerCheck" Content="Live audio spectrum along pill edge" Checked="OnSettingChanged" Unchecked="OnSettingChanged" Margin="0,0,0,11" />
+                                <CheckBox x:Name="LyricsCheck" Content="Show time-synced lyrics for active music" Checked="OnSettingChanged" Unchecked="OnSettingChanged" Margin="0,0,0,11" />
+                                <CheckBox x:Name="LiveActivityCheck" Content="Briefly expand card when track changes" Checked="OnSettingChanged" Unchecked="OnSettingChanged" Margin="0,0,0,11" />
+                                <CheckBox x:Name="GameHudCheck" Content="Show compact performance strip in fullscreen apps" Checked="OnSettingChanged" Unchecked="OnSettingChanged" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource SettingsCard}">
+                            <StackPanel>
+                                <TextBlock Text="PRIVACY, PRODUCTIVITY &amp; SYSTEM" Style="{StaticResource SectionEyebrow}" />
+                                <CheckBox x:Name="PrivacyDotsCheck" Content="Microphone &amp; camera privacy indicator dots" Checked="OnSettingChanged" Unchecked="OnSettingChanged" Margin="0,0,0,11" />
+                                <CheckBox x:Name="HardwareOsdCheck" Content="Volume, brightness, and battery status alerts" Checked="OnSettingChanged" Unchecked="OnSettingChanged" Margin="0,0,0,11" />
+                                <CheckBox x:Name="ClipboardHistoryCheck" Content="Save recent clipboard history locally (last 30 items)" Checked="OnSettingChanged" Unchecked="OnSettingChanged" Margin="0,0,0,11" />
+                                <CheckBox x:Name="FileShelfCheck" Content="File Shelf &amp; local Wi-Fi QR phone transfer" Checked="OnSettingChanged" Unchecked="OnSettingChanged" Margin="0,0,0,10" />
+                                <StackPanel Orientation="Horizontal" Margin="48,0,0,12">
+                                    <TextBlock Text="Max phone upload size (MB):" VerticalAlignment="Center" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,10,0" />
+                                    <TextBox x:Name="LanMaxSizeBox" Width="72" LostFocus="OnLanMaxSizeBlur" Padding="8,4" />
+                                </StackPanel>
+                                <CheckBox x:Name="AutostartCheck" Content="Launch automatically when signing in to Windows" Checked="OnSettingChanged" Unchecked="OnSettingChanged" Margin="0,0,0,11" />
+                                <CheckBox x:Name="AutoUpdateCheck" Content="Notify when new releases are published on GitHub" Checked="OnSettingChanged" Unchecked="OnSettingChanged" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource SettingsCard}" Margin="0">
+                            <StackPanel>
+                                <TextBlock Text="GLOBAL KEYBOARD SHORTCUTS" Style="{StaticResource SectionEyebrow}" />
+                                <TextBlock Text="Click any shortcut field and press a new key combination to remap it." FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,12" />
+                                <UniformGrid Columns="2" Rows="4">
+                                    <TextBlock Text="Spotlight Search" VerticalAlignment="Center" Margin="0,0,0,10" />
+                                    <TextBox x:Name="CommandHotkeyBox" Tag="command" IsReadOnly="True" PreviewKeyDown="OnHotkeyBoxPreviewKeyDown" Margin="0,0,0,10" />
+
+                                    <TextBlock Text="Region Screenshot" VerticalAlignment="Center" Margin="0,0,0,10" />
+                                    <TextBox x:Name="SnipHotkeyBox" Tag="snip" IsReadOnly="True" PreviewKeyDown="OnHotkeyBoxPreviewKeyDown" Margin="0,0,0,10" />
+
+                                    <TextBlock Text="Screen Text Recognition (OCR)" VerticalAlignment="Center" Margin="0,0,0,10" />
+                                    <TextBox x:Name="OcrHotkeyBox" Tag="ocr" IsReadOnly="True" PreviewKeyDown="OnHotkeyBoxPreviewKeyDown" Margin="0,0,0,10" />
+
+                                    <TextBlock Text="Screen Color Picker" VerticalAlignment="Center" />
+                                    <TextBox x:Name="ColorHotkeyBox" Tag="color" IsReadOnly="True" PreviewKeyDown="OnHotkeyBoxPreviewKeyDown" />
+                                </UniformGrid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- TAB 3: AI & AGENTS -->
+            <TabItem Header="AI &amp; Agents">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,14,0,0" Padding="0,0,6,0">
+                    <StackPanel>
+                        <Border Style="{StaticResource SettingsCard}">
+                            <StackPanel>
+                                <TextBlock Text="AI ASSISTANT" Style="{StaticResource SectionEyebrow}" />
+                                <TextBlock Text="Provider" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,5" />
+                                <ComboBox x:Name="AiProviderCombo" SelectionChanged="OnAiProviderChanged" Margin="0,0,0,12" />
+
+                                <TextBlock Text="Model" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,5" />
+                                <Grid Margin="0,0,0,12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="AiModelBox" LostFocus="OnAiConfigBlur" />
+                                    <Button x:Name="DetectOllamaBtn" Grid.Column="1" Content="Detect Local Models" Click="OnDetectOllamaClick" Margin="8,0,0,0" />
+                                </Grid>
+
+                                <TextBlock Text="Local Ollama URL" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,5" />
+                                <TextBox x:Name="OllamaEndpointBox" LostFocus="OnAiConfigBlur" Margin="0,0,0,12" />
+
+                                <TextBlock Text="API Key (stored encrypted with Windows DPAPI)" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,5" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <PasswordBox x:Name="ApiKeyBox" />
+                                    <Button Grid.Column="1" Content="Save Key" Style="{StaticResource PrimaryButton}" Click="OnSaveApiKeyClick" Margin="8,0,0,0" />
+                                </Grid>
+                                <TextBlock x:Name="ApiKeyStatusText" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,8,0,0" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource SettingsCard}" Margin="0">
+                            <StackPanel>
+                                <TextBlock Text="CODING AGENT HOOKS (127.0.0.1:47890)" Style="{StaticResource SectionEyebrow}" />
+                                <CheckBox x:Name="AgentHubCheck" Content="Listen for local agent status &amp; permission requests" Checked="OnSettingChanged" Unchecked="OnSettingChanged" Margin="0,0,0,10" />
+                                <TextBlock Text="Backs up ~/.claude/settings.json before registering local HTTP hooks so you can approve or deny tool calls straight from the island." TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,14" />
+                                <StackPanel Orientation="Horizontal">
+                                    <Button x:Name="ConnectClaudeBtn" Content="Connect Claude Code" Style="{StaticResource PrimaryButton}" Click="OnConnectClaudeClick" Margin="0,0,8,0" />
+                                    <Button x:Name="DisconnectClaudeBtn" Content="Disconnect &amp; Restore" Click="OnDisconnectClaudeClick" Margin="0,0,8,0" />
+                                    <Button Content="Copy Hook Token" Click="OnCopyAgentTokenClick" />
+                                </StackPanel>
+                                <TextBlock x:Name="ClaudeHookStatusText" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,10,0,0" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- TAB 4: ABOUT -->
+            <TabItem Header="About">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,14,0,0" Padding="0,0,6,0">
+                    <StackPanel>
+                        <Border Style="{StaticResource SettingsCard}">
+                            <StackPanel>
+                                <TextBlock Text="Aura Island"
+                                           FontFamily="{StaticResource AppFontDisplay}"
+                                           FontSize="20"
+                                           FontWeight="SemiBold"
+                                           Foreground="{StaticResource TextPrimaryBrush}" />
+                                <TextBlock Text="Version 1.0.0 · Developed by AKASH PATTANAYAK"
+                                           FontSize="13"
+                                           FontWeight="SemiBold"
+                                           Foreground="{StaticResource AccentBrush}"
+                                           Margin="0,4,0,12" />
+                                <TextBlock Text="A lightweight, native Windows overlay for media playback, live hardware indicators, clipboard history, local Wi-Fi file drops, offline screen tools, and developer workflows."
+                                           TextWrapping="Wrap"
+                                           FontSize="12.5"
+                                           Foreground="{StaticResource TextSecondaryBrush}"
+                                           Margin="0,0,0,14" />
+                                <TextBlock Text="All settings, clipboard entries, and encrypted credentials remain stored locally on your machine under %APPDATA%\AuraIsland."
+                                           TextWrapping="Wrap"
+                                           FontSize="12"
+                                           Foreground="{StaticResource TextMutedBrush}"
+                                           Margin="0,0,0,16" />
+
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Content="Play 15s Feature Tour"
+                                            Style="{StaticResource PrimaryButton}"
+                                            Click="OnLaunchDemoClick"
+                                            Margin="0,0,10,0" />
+                                </StackPanel>
+
+                                <TextBlock Text="Open Source · Copyright (c) 2026 AKASH PATTANAYAK"
+                                           FontSize="11.5"
+                                           Foreground="{StaticResource TextMutedBrush}"
+                                           Margin="0,16,0,0" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="#FF191317" BorderBrush="#FF3A2026" BorderThickness="1" CornerRadius="12" Padding="18">
+                            <StackPanel>
+                                <TextBlock Text="RESET &amp; UNINSTALL" FontSize="11" FontWeight="SemiBold" Foreground="#FFF87171" Margin="0,0,0,10" />
+                                <CheckBox x:Name="DeleteUserDataCheck"
+                                          Content="Delete local settings, clipboard history, and saved API keys"
+                                          IsChecked="True"
+                                          Margin="0,0,0,14" />
+                                <Button Content="Uninstall / Reset Aura Island"
+                                        Style="{StaticResource DangerButton}"
+                                        Click="OnCleanUninstallClick"
+                                        HorizontalAlignment="Left" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>

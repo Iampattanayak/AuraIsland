@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-test-publish:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore AuraIsland.sln
+
+      - name: Build solution
+        run: dotnet build AuraIsland.sln --configuration Release --no-restore
+
+      - name: Run unit tests
+        run: dotnet test tests/AuraIsland.Tests/AuraIsland.Tests.csproj --configuration Release --no-build --verbosity normal
+
+      - name: Publish single-file executable
+        run: dotnet publish src/AuraIsland.App/AuraIsland.App.csproj -c Release -r win-x64 --self-contained true --no-restore -o publish-artifact
+
+      - name: Upload portable binary artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AuraIsland-win-x64
+          path: publish-artifact/AuraIsland.exe

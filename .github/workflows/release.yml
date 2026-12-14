@@ -1,0 +1,101 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag override (e.g. v1.0.0) when triggered manually'
+        required: false
+        default: 'v1.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  release-win-x64:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Resolve release metadata from tag
+        id: meta
+        shell: pwsh
+        run: |
+          $rawTag = if ("${{ github.ref_type }}" -eq "tag") { "${{ github.ref_name }}" } elseif ("${{ inputs.tag }}") { "${{ inputs.tag }}" } else { "v1.0.0" }
+          $clean = $rawTag.TrimStart('v', 'V')
+          $isPre = $clean.Contains('-')
+          $numericVer = ($clean -split '-')[0]
+          if ($numericVer -match '^\d+\.\d+$') {
+            $numericVer = "$numericVer.0"
+          }
+          elseif ($numericVer -notmatch '^\d+\.\d+\.\d+$') {
+            $numericVer = '1.0.0'
+          }
+          "tag=$rawTag" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          "version=$numericVer" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          "prerelease=$($isPre.ToString().ToLowerInvariant())" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+
+      - name: Restore dependencies
+        run: dotnet restore AuraIsland.sln
+
+      - name: Build Release configuration
+        run: dotnet build AuraIsland.sln --configuration Release --no-restore -p:Version=${{ steps.meta.outputs.version }}
+
+      - name: Run unit tests
+        run: dotnet test tests/AuraIsland.Tests/AuraIsland.Tests.csproj --configuration Release --no-build --verbosity normal
+
+      - name: Publish self-contained single-file AuraIsland.exe
+        run: >
+          dotnet publish src/AuraIsland.App/AuraIsland.App.csproj
+          --configuration Release
+          --runtime win-x64
+          --self-contained true
+          --no-restore
+          -p:Version=${{ steps.meta.outputs.version }}
+          -o release-dist
+
+      - name: Optional Authenticode signing (when WINDOWS_CERT_PFX_BASE64 is configured)
+        if: ${{ env.HAS_SIGNING_CERT == 'true' }}
+        env:
+          HAS_SIGNING_CERT: ${{ secrets.WINDOWS_CERT_PFX_BASE64 != '' }}
+          CERT_BASE64: ${{ secrets.WINDOWS_CERT_PFX_BASE64 }}
+          CERT_PASSWORD: ${{ secrets.WINDOWS_CERT_PASSWORD }}
+        shell: pwsh
+        run: |
+          $pfxPath = Join-Path $env:RUNNER_TEMP "aura-signing.pfx"
+          try {
+            [IO.File]::WriteAllBytes($pfxPath, [Convert]::FromBase64String($env:CERT_BASE64))
+            $secPwd = ConvertTo-SecureString $env:CERT_PASSWORD -AsPlainText -Force
+            $cert = Import-PfxCertificate -FilePath $pfxPath -CertStoreLocation Cert:\CurrentUser\My -Password $secPwd
+            & "$env:GITHUB_WORKSPACE\scripts\Sign-Release.ps1" -Thumbprint $cert.Thumbprint -TargetExe "release-dist\AuraIsland.exe"
+          }
+          finally {
+            if (Test-Path $pfxPath) { Remove-Item $pfxPath -Force }
+          }
+
+      - name: Generate SHA-256 checksum
+        shell: pwsh
+        run: |
+          $hash = (Get-FileHash "release-dist\AuraIsland.exe" -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  AuraIsland.exe" | Out-File -FilePath "release-dist\SHA256SUMS.txt" -Encoding ascii
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: Aura Island ${{ steps.meta.outputs.tag }}
+          prerelease: ${{ steps.meta.outputs.prerelease == 'true' }}
+          generate_release_notes: true
+          files: |
+            release-dist/AuraIsland.exe
+            release-dist/SHA256SUMS.txt
